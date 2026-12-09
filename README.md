@@ -1,4 +1,4 @@
-# Flaky Test Autopsy Agent 🩺
+# Flaky Test Autopsy Agent 
 
 > Catch intermittent CI failures, reproduce them under stress, diagnose the
 > root cause with an LLM, and open a **self-healing Pull Request** -- all

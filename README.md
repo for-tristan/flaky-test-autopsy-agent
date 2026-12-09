@@ -133,8 +133,8 @@ list. The most important:
 | `FLAKY_JITTER_MAX_SEC` | `2` | max random sleep between runs |
 | `FLAKY_USE_DOCKER` | `1` | `0` = run on host (CI mode) |
 | `FLAKY_LLM_MODEL` | `claude-3-5-sonnet-20241022` | model id |
-| `LLM_API_KEY` | — | LLM credentials (env only) |
-| `GITHUB_TOKEN` | — | GitHub token (env only) |
+| `LLM_API_KEY` | - | LLM credentials (env only) |
+| `GITHUB_TOKEN` | - | GitHub token (env only) |
 | `FLAKY_DRY_RUN` | `0` | stub LLM, no push, no PR |
 
 ## Key engineering challenges (and how this agent handles them)
@@ -160,13 +160,13 @@ python scripts/validate_skill_bundle.py   # skill-bundle conformance check
 
 ## Health & support
 
-- [USER-GUIDE.md](USER-GUIDE.md) — end-to-end walkthrough from install to a self-healing PR.
-- [SECURITY.md](SECURITY.md) — the security model (sandbox, secrets, webhook signatures) and how to report a vulnerability.
-- [SUPPORT.md](SUPPORT.md) — getting help and the bug-report checklist.
-- [CONTRIBUTING.md](CONTRIBUTING.md) — dev setup and the rules the validator enforces.
-- [CHANGELOG.md](CHANGELOG.md) — release history.
-- [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md) — contributor standards.
-- [AGENTS.md](AGENTS.md) — guidelines for AI agents contributing to this repo.
+- [USER-GUIDE.md](USER-GUIDE.md) - end-to-end walkthrough from install to a self-healing PR.
+- [SECURITY.md](SECURITY.md) - the security model (sandbox, secrets, webhook signatures) and how to report a vulnerability.
+- [SUPPORT.md](SUPPORT.md) - getting help and the bug-report checklist.
+- [CONTRIBUTING.md](CONTRIBUTING.md) - dev setup and the rules the validator enforces.
+- [CHANGELOG.md](CHANGELOG.md) - release history.
+- [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md) - contributor standards.
+- [AGENTS.md](AGENTS.md) - guidelines for AI agents contributing to this repo.
 
 ## License
 

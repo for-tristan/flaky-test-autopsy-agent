@@ -1,0 +1,23 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-plugin-manifest.json",
+  "name": "flaky-test-autopsy-agent",
+  "displayName": "Flaky Test Autopsy Agent",
+  "description": "Catches intermittent (flaky) CI/CD test failures, reproduces them under stress, performs a root-cause autopsy using git history + an LLM, generates a verified patch, and opens a self-healing Pull Request.",
+  "version": "0.2.0",
+  "author": { "name": "Flaky Autopsy Contributors" },
+  "repository": "https://github.com/for-tristan/flaky-test-autopsy-agent.git",
+  "documentationUrl": "https://github.com/for-tristan/flaky-test-autopsy-agent/blob/main/README.md",
+  "supportUrl": "https://github.com/for-tristan/flaky-test-autopsy-agent/issues",
+  "license": "MIT",
+  "icon": "./.claude-plugin/icon.png",
+  "keywords": [
+    "flaky-tests",
+    "ci-cd",
+    "race-conditions",
+    "llm",
+    "github-actions",
+    "autopsy",
+    "testing",
+    "self-healing"
+  ]
+}

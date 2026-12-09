@@ -1,0 +1,21 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-marketplace.json",
+  "name": "flaky-autopsy",
+  "owner": { "name": "Flaky Autopsy Contributors" },
+  "metadata": {
+    "description": "Flaky Test Autopsy Agent: catches intermittent CI failures, reproduces them under stress, diagnoses root cause with an LLM, and opens self-healing PRs.",
+    "version": "0.2.0"
+  },
+  "plugins": [
+    {
+      "name": "flaky-test-autopsy-agent",
+      "source": {
+        "source": "url",
+        "url": "https://github.com/for-tristan/flaky-test-autopsy-agent.git"
+      },
+      "description": "Autonomous agent that turns intermittent CI failures into self-healing Pull Requests.",
+      "category": "developer-tools",
+      "keywords": ["flaky-tests", "ci-cd", "race-conditions", "testing", "llm"]
+    }
+  ]
+}

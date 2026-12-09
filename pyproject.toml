@@ -1,0 +1,47 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "flaky-test-autopsy-agent"
+version = "0.2.0"
+description = "Autonomous agent that catches flaky CI tests, performs a root-cause autopsy, and opens self-healing PRs."
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [{ name = "Flaky Autopsy Contributors" }]
+keywords = ["flaky-tests", "ci-cd", "race-conditions", "llm", "github-actions", "autopsy"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.11",
+    "Topic :: Software Development :: Testing",
+]
+dependencies = [
+    "fastapi>=0.110,<1.0",
+    "uvicorn[standard]>=0.27,<1.0",
+    "pydantic>=2.6,<3.0",
+    "python-dotenv>=1.0,<2.0",
+    "docker>=7.0,<8.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0,<9.0",
+    "pytest-asyncio>=0.23,<1.0",
+]
+mcp = [
+    "mcp>=1.0,<2.0",
+]
+
+[project.scripts]
+flaky-autopsy = "agent.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["agent*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+asyncio_mode = "auto"

@@ -1,0 +1,22 @@
+{
+  "action": "completed",
+  "organization": { "login": "example-org" },
+  "repository": {
+    "full_name": "example-org/example-repo",
+    "clone_url": "https://github.com/example-org/example-repo.git",
+    "html_url": "https://github.com/example-org/example-repo"
+  },
+  "workflow_run": {
+    "id": 12345678901,
+    "name": "CI",
+    "head_branch": "feature/add-login",
+    "head_sha": "abc123def456789012345678901234567890abcd",
+    "conclusion": "failure",
+    "status": "completed",
+    "html_url": "https://github.com/example-org/example-repo/actions/runs/12345678901"
+  },
+  "sender": {
+    "login": "alice",
+    "type": "User"
+  }
+}

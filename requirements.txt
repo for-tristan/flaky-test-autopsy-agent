@@ -1,0 +1,24 @@
+# Core runtime dependencies for the Flaky Test Autopsy Agent.
+# Pinned to minor versions for reproducibility.
+
+fastapi>=0.110,<1.0
+uvicorn[standard]>=0.27,<1.0
+pydantic>=2.6,<3.0
+python-dotenv>=1.0,<2.0
+
+# Optional: Docker SDK for the DockerSandbox backend. Not required for the
+# in-CI mode (FLAKY_USE_DOCKER=0). Kept optional so unit tests don't need it.
+docker>=7.0,<8.0
+
+# Optional: HTTPX is used by some LLM client implementations. Not required
+# for the stdlib-only OpenAICompatibleClient shipped here.
+# httpx>=0.27,<1.0
+
+# Test-only deps (installed in dev). Keep grouped for `pip install -e .[dev]`.
+pytest>=8.0,<9.0
+pytest-asyncio>=0.23,<1.0
+
+# Optional: MCP server for Claude Desktop / Claude Code tool integration.
+# Install with: pip install -e ".[mcp]"
+# Enables `python -m agent.mcp_server` and the .mcp.json wiring.
+# mcp>=1.0,<2.0

@@ -1,0 +1,44 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+dist/
+*.egg-info/
+.eggs/
+.pytest_cache/
+.coverage
+.coverage.*
+htmlcov/
+.tox/
+.mypy_cache/
+.ruff_cache/
+
+# Virtual envs
+.venv/
+venv/
+env/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+.DS_Store
+
+# Secrets / env (NEVER commit real tokens)
+.env
+.env.*
+!.env.example
+
+# Local autopsy workspace
+/tmp/flaky-autopsy/
+*.log
+*.diff
+first_failure_*.log
+stress_run_*.log
+
+# OS / editor
+Thumbs.db

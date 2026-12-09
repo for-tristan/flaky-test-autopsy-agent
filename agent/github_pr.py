@@ -65,27 +65,67 @@ def _api(cfg: AgentConfig, method: str, path: str, body: Optional[dict] = None) 
 def fetch_failed_tests(cfg: AgentConfig, repo_full_name: str, run_id: int) -> list[FailedTest]:
     """Use the GitHub Actions API to enumerate failed tests in a workflow run.
 
-    GitHub exposes per-job logs; we search them for the canonical failure
-    markers of common runners and turn each into a :class:`FailedTest`. This
-    is best-effort -- if no tests can be parsed, the caller falls back to
-    re-running the whole suite.
+    Pulls per-job logs (zip archive), scans them for canonical failure
+    markers of common runners (pytest, jest, mocha, go test) and turns each
+    into a :class:`FailedTest`. Falls back to failed step names when no
+    test names can be parsed.
     """
+    import io, re, zipfile
+
     jobs = _api(cfg, "GET", f"repos/{repo_full_name}/actions/runs/{run_id}/jobs")
     failed: list[FailedTest] = []
+    seen: set[str] = set()
+
+    def _add(name: str, runner: str, command: str) -> None:
+        if name in seen:
+            return
+        seen.add(name)
+        failed.append(FailedTest(name=name, test_command=command, runner=runner))
+
+    # Regexes for common runners.
+    patterns = [
+        ("pytest", re.compile(r"FAILED\s+([^\s]+)"), "pytest {name}"),
+        ("jest", re.compile(r"✕\s+(.+?)(?:\s+\(\d"), "npx jest -t {name!r}"),
+        ("go", re.compile(r"--- FAIL:\s+(\S+)"), "go test -run {name} ./..."),
+    ]
+
     for job in jobs.get("jobs", []):
         if job.get("conclusion") != "failure":
             continue
-        for step in job.get("steps", []):
-            if step.get("conclusion") != "failure":
-                continue
-            name = step.get("name", "unknown-test")
-            failed.append(
-                FailedTest(
-                    name=name,
-                    test_command=f"npm test -- --testNamePattern={name!r}",
-                    runner="unknown",
-                )
+        # Try to fetch job logs.
+        log_text = ""
+        try:
+            token = cfg.effective_token()
+            req = urllib.request.Request(
+                f"https://api.github.com/repos/{repo_full_name}/actions/jobs/{job['id']}/logs",
+                headers={"Authorization": f"Bearer {token}", "Accept": "application/vnd.github+json", "User-Agent": "flaky-test-autopsy-agent/0.1"},
             )
+            with urllib.request.urlopen(req, timeout=60) as resp:
+                data = resp.read()
+            try:
+                zf = zipfile.ZipFile(io.BytesIO(data))
+                for info in zf.infolist():
+                    log_text += zf.read(info).decode("utf-8", errors="replace") + "\n"
+            except zipfile.BadZipFile:
+                log_text = data.decode("utf-8", errors="replace")
+        except Exception:
+            log_text = ""
+
+        matched = False
+        for runner, regex, cmd_tpl in patterns:
+            for m in regex.finditer(log_text):
+                name = m.group(1).strip().rstrip(":")
+                cmd = cmd_tpl.format(name=name)
+                _add(name, runner, cmd)
+                matched = True
+
+        if not matched:
+            for step in job.get("steps", []):
+                if step.get("conclusion") != "failure":
+                    continue
+                name = step.get("name", "unknown-test")
+                _add(name, "unknown", f"npm test -- --testNamePattern={name!r}")
+
     return failed
 
 
